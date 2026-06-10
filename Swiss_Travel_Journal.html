@@ -156,8 +156,12 @@ body:not(.lang-en) .hero .meta>span .en{display:none;}
 .maptools{display:flex;gap:5px;padding:10px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);background:var(--glacier);}
 .layerbtn{flex:1 1 22%;min-width:0;border:1px solid var(--line);background:#fff;color:var(--stone);font-family:var(--sans);font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:3px;}
 .layerbtn.on{background:var(--pine);color:#fff;border-color:var(--pine);}
-.mapcanvas{position:relative;width:100%;}
+.mapcanvas{position:relative;width:100%;background:#F7F9F6;border-bottom:1px solid var(--line-soft);}
 .mapcanvas svg{display:block;width:100%;height:auto;}
+.map-label{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--pine);paint-order:stroke;stroke:rgba(255,255,255,0.95);stroke-width:4px;stroke-linecap:round;stroke-linejoin:round;}
+.map-label-sub{font-size:9px;fill:var(--stone);paint-order:stroke;stroke:rgba(255,255,255,0.85);stroke-width:2.5px;}
+.map-label-peak{fill:#8A5A3E;font-size:10px;}
+.map-label-nearby{fill:var(--stone);font-weight:600;}
 .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 12px;font-size:11px;color:var(--stone);border-top:1px solid var(--line-soft);}
 .legend span{display:flex;align-items:center;gap:5px;}
 .legdot{width:9px;height:9px;border-radius:50%;}
@@ -504,28 +508,28 @@ const POST=[
   ]}
 ];
 
-/* MAP cities — on a 340x460 hand-drawn Switzerland */
+/* MAP cities — accurate coordinates */
 const CITIES=[
-  {name:t("日内瓦","Geneva"),x:62,y:330,day:0,alt:"375m"},
-  {name:t("采尔马特","Zermatt"),x:150,y:380,day:1,alt:"1620m"},
-  {name:t("因特拉肯","Interlaken"),x:182,y:262,day:3,alt:"567m"},
-  {name:t("卢塞恩","Lucerne"),x:232,y:192,day:7,alt:"436m"}
+  {name:t("日内瓦","Geneva"),lat:46.2044,lng:6.1432,day:0,alt:"375m",off:[12,4]},
+  {name:t("采尔马特","Zermatt"),lat:46.0207,lng:7.7491,day:1,alt:"1620m",off:[12,15]},
+  {name:t("因特拉肯","Interlaken"),lat:46.6863,lng:7.8632,day:3,alt:"567m",off:[15,-5]},
+  {name:t("卢塞恩","Lucerne"),lat:47.0502,lng:8.3093,day:7,alt:"436m",off:[15,0]}
 ];
-/* nearby/optional cities for the "周边" layer */
+/* nearby/optional cities */
 const NEARBY=[
-  {name:t("洛桑","Lausanne"),x:92,y:300,note:t("奥运博物馆,葡萄园梯田","Olympic Museum, vineyards")},
-  {name:t("蒙特勒","Montreux"),x:108,y:320,note:t("西庸城堡,爵士音乐节","Chillon Castle, jazz")},
-  {name:t("伯尔尼","Bern"),x:158,y:222,note:t("首都,老城世界遗产","Capital, UNESCO old town")},
-  {name:t("苏黎世","Zurich"),x:262,y:150,note:t("最大城市,湖滨","Largest city, lakefront")},
-  {name:t("布里格","Brig"),x:178,y:352,note:t("采尔马特门户,Stockalper宫","Zermatt gateway")},
-  {name:t("格施塔德","Gstaad"),x:130,y:300,note:t("高端度假小镇","Upscale resort town")}
+  {name:t("洛桑","Lausanne"),lat:46.5197,lng:6.6323,off:[-60,-5]},
+  {name:t("蒙特勒","Montreux"),lat:46.4312,lng:6.9107,off:[5,15]},
+  {name:t("伯尔尼","Bern"),lat:46.9480,lng:7.4474,off:[-10,-12]},
+  {name:t("苏黎世","Zurich"),lat:47.3769,lng:8.5417,off:[12,0]},
+  {name:t("布里格","Brig"),lat:46.3150,lng:7.9890,off:[10,18]},
+  {name:t("格施塔德","Gstaad"),lat:46.4740,lng:7.2844,off:[-45,-5]}
 ];
-/* mountains for terrain/feature layer */
+/* mountains */
 const PEAKS=[
-  {name:t("马特洪峰","Matterhorn"),x:150,y:400,h:"4478m"},
-  {name:t("少女峰","Jungfrau"),x:190,y:285,h:"4158m"},
-  {name:t("雪朗峰","Schilthorn"),x:172,y:290,h:"2970m"},
-  {name:t("瑞吉山","Rigi"),x:248,y:200,h:"1798m"}
+  {name:t("马特洪峰","Matterhorn"),lat:45.9766,lng:7.6585,h:"4478m",off:[-50,25]},
+  {name:t("少女峰","Jungfrau"),lat:46.5368,lng:7.9626,h:"4158m",off:[15,15]},
+  {name:t("雪朗峰","Schilthorn"),lat:46.5573,lng:7.8354,h:"2970m",off:[-75,-5]},
+  {name:t("瑞吉山","Rigi"),lat:47.0567,lng:8.4853,h:"1798m",off:[45,10]}
 ];
 
 /* ============ STORAGE ============ */
@@ -683,58 +687,54 @@ function renderMap(){
       </div>
     </div>`;
 }
+function proj(lat,lng){
+  const x=(lng-5.9)/4.6*350+25;
+  const y=300-((lat-45.8)/2.0*250+25);
+  return [x,y];
+}
 function mapSvg(){
   let g="";
-  // ---- base Switzerland silhouette (hand-drawn-ish) ----
-  g+=`<path d="M40,250 C25,205 55,170 92,156 C120,128 158,140 188,128 C228,108 268,128 296,150 C322,168 312,205 300,228 C306,262 282,300 248,316 C212,344 168,356 132,360 C92,360 58,338 46,300 C30,282 38,266 40,250 Z" fill="#E4EBE0" stroke="#B8C5B2" stroke-width="1.5"/>`;
-  // ---- TERRAIN layer: mountain hatching + lakes + altitude tint ----
+  // ---- accurate Switzerland border simplified ----
+  const border="M82.1,241.4L45.4,228.6L29.9,195.4L44.6,157.8L74,136.7L116.2,126.6L143.7,105.5L181.3,101.8L220.8,81.6L267.6,90.8L307.1,72.5L343.8,86.2L364,103.7L378.7,133.1L387.9,165.2L382.4,204.6L363.1,235.8L326.4,249.6L292.5,257.9L254.9,278.1L217.3,286.4L183.4,277.2L154.9,289.1L124.6,282.7L97.1,268L82.1,241.4Z";
+  g+=`<path d="${border}" fill="#E8EDE7" stroke="#CAD3C6" stroke-width="1.5"/>`;
+
   if(layers.terrain){
-    // alpine shading bands (south = higher)
-    g+=`<path d="M90,300 C140,330 200,340 260,300 C240,330 200,352 150,352 C120,350 100,330 90,300 Z" fill="#C9B89A" opacity=".5"/>`;
-    g+=`<path d="M110,330 C150,352 200,356 240,332 C210,352 170,360 140,356 C125,352 115,344 110,330 Z" fill="#B49B78" opacity=".45"/>`;
-    // mountain glyphs
-    const mts=[[140,360],[165,365],[190,300],[172,305],[210,330],[120,335],[250,295],[195,345]];
-    mts.forEach(([x,y])=>{g+=`<path d="M${x-9},${y} L${x},${y-16} L${x+9},${y} Z" fill="#9C8A6E" opacity=".7"/><path d="M${x-3},${y-5} L${x},${y-16} L${x+3},${y-5} Z" fill="#F4F1EA" opacity=".9"/>`;});
-    // lakes (Geneva crescent, Thun, Brienz, Lucerne, Zurich)
-    g+=`<path d="M58,322 C78,316 100,300 110,318 C100,330 78,338 64,338 C56,334 54,328 58,322 Z" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1"/>`; // Geneva
-    g+=`<ellipse cx="176" cy="268" rx="16" ry="6" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1" transform="rotate(-18 176 268)"/>`; // Thun/Brienz
-    g+=`<path d="M222,196 C236,190 250,196 248,206 C238,210 226,208 220,202 Z" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1"/>`; // Lucerne
-    g+=`<ellipse cx="266" cy="156" rx="13" ry="5" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1" transform="rotate(-30 266 156)"/>`; // Zurich
-  }
-  // ---- TRANSIT layer ----
-  if(layers.transit){
-    const o=[CITIES[0],CITIES[1],CITIES[2],CITIES[3]];
-    // route Geneva->Zermatt->Interlaken->Lucerne
-    for(let i=0;i<o.length-1;i++)
-      g+=`<line x1="${o[i].x}" y1="${o[i].y}" x2="${o[i+1].x}" y2="${o[i+1].y}" stroke="#4A6FA5" stroke-width="2.5" stroke-dasharray="6 4" opacity=".8"/>`;
-    // return leg Lucerne->Geneva (dotted, via airport)
-    g+=`<path d="M${CITIES[3].x},${CITIES[3].y} Q160,300 ${CITIES[0].x},${CITIES[0].y}" fill="none" stroke="#6B7A6E" stroke-width="1.5" stroke-dasharray="2 5" opacity=".55"/>`;
-    // interchange marker at Visp
-    g+=`<circle cx="178" cy="350" r="4" fill="#fff" stroke="#4A6FA5" stroke-width="2"/><text x="178" y="364" text-anchor="middle" font-size="8" fill="#4A6FA5" font-family="sans-serif">Visp</text>`;
-  }
-  // ---- FEATURE layer: named peaks + icons ----
-  if(layers.feature){
-    PEAKS.forEach(p=>{const lbl=p.name.replace(/<[^>]+>/g,'');
-      g+=`<text x="${p.x}" y="${p.y+16}" text-anchor="middle" font-size="8.5" fill="#6B5A3E" font-family="sans-serif">▲ ${labelFor(p.name)} ${p.h}</text>`;});
-    // cable car icon near Schilthorn & a boat on Lake Lucerne
-    g+=`<text x="172" y="284" text-anchor="middle" font-size="11">🚡</text>`;
-    g+=`<text x="234" y="200" text-anchor="middle" font-size="10">⛵</text>`;
-  }
-  // ---- NEARBY layer ----
-  if(layers.nearby){
-    NEARBY.forEach(c=>{
-      g+=`<circle cx="${c.x}" cy="${c.y}" r="4" fill="#fff" stroke="#9A8453" stroke-width="2"/>`;
-      g+=`<text x="${c.x+7}" y="${c.y+3}" font-size="8.5" fill="#7A6A48" font-family="sans-serif">${labelFor(c.name)}</text>`;
+    // Shading for Alps
+    g+=`<path d="M120,280 C180,290 250,285 350,230 C300,260 220,290 150,295 Z" fill="#DCE3DA" opacity=".6"/>`;
+    // Lakes
+    const lks=[[46.4,6.5,18,6,-15],[47.0,8.4,10,6,0],[46.7,7.8,12,5,-10],[47.3,8.6,12,5,-30]];
+    lks.forEach(l=>{ const [px,py]=proj(l[0],l[1]);
+      g+=`<ellipse cx="${px}" cy="${py}" rx="${l[2]}" ry="${l[3]}" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1" transform="rotate(${l[4]} ${px} ${py})"/>`;
     });
   }
-  // ---- TRIP CITIES (always on top) ----
+  if(layers.transit){
+    const pts=CITIES.map(c=>proj(c.lat,c.lng));
+    for(let i=0;i<pts.length-1;i++)
+      g+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}" stroke="#4A6FA5" stroke-width="2.5" stroke-dasharray="6 4" opacity=".7"/>`;
+    // Visp interchange
+    const [vx,vy]=proj(46.29,7.88);
+    g+=`<circle cx="${vx}" cy="${vy}" r="3.5" fill="#fff" stroke="#4A6FA5" stroke-width="1.5"/><text x="${vx}" y="${vy-8}" text-anchor="middle" font-size="8" font-weight="700" fill="#4A6FA5" font-family="sans-serif">Visp</text>`;
+  }
+  if(layers.nearby){
+    NEARBY.forEach(c=>{ const [px,py]=proj(c.lat,c.lng);
+      g+=`<circle cx="${px}" cy="${py}" r="3.5" fill="#fff" stroke="#9A8453" stroke-width="2"/>`;
+      g+=`<text x="${px+c.off[0]}" y="${py+c.off[1]}" class="map-label map-label-nearby">${labelFor(c.name)}</text>`;
+    });
+  }
+  if(layers.feature){
+    PEAKS.forEach(p=>{ const [px,py]=proj(p.lat,p.lng);
+      g+=`<text x="${px}" y="${py}" text-anchor="middle" font-size="12">🏔️</text>`;
+      g+=`<text x="${px+p.off[0]}" y="${py+p.off[1]}" class="map-label map-label-peak">▲ ${labelFor(p.name)} ${p.h}</text>`;
+    });
+  }
   CITIES.forEach((c,i)=>{
+    const [px,py]=proj(c.lat,c.lng);
     g+=`<g style="cursor:pointer" onclick="goDay(${c.day})">
-      <circle cx="${c.x}" cy="${c.y}" r="9" fill="#2C3A2E"/><circle cx="${c.x}" cy="${c.y}" r="4" fill="#C8763C"/>
-      <text x="${c.x+13}" y="${c.y+3}" font-size="12.5" font-weight="700" fill="#2C3A2E" font-family="sans-serif">${["①","②","③","④"][i]} ${labelFor(c.name)}</text>
-      <text x="${c.x+13}" y="${c.y+15}" font-size="8.5" fill="#6B7A6E" font-family="sans-serif">${c.alt}</text></g>`;
+      <circle cx="${px}" cy="${py}" r="8" fill="#2C3A2E"/><circle cx="${px}" cy="${py}" r="3.5" fill="#C8763C"/>
+      <text x="${px+c.off[0]}" y="${py+c.off[1]}" class="map-label">${["①","②","③","④"][i]} ${labelFor(c.name)}</text>
+      <text x="${px+c.off[0]}" y="${py+c.off[1]+12}" class="map-label-sub">${c.alt}</text></g>`;
   });
-  return `<svg viewBox="0 0 340 400" style="width:100%;height:auto;background:#EFF3ED">${g}</svg>`;
+  return `<svg viewBox="0 0 400 320" style="width:100%;height:auto">${g}</svg>`;
 }
 function labelFor(span){
   // span is "<span class=cn>..><span class=en>..>" — pick by lang
