@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2C3A2E">
+<title>瑞士旅行手账 · Switzerland 2026</title>
+<style>
+:root{
+  --pine:#2C3A2E; --spruce:#3D5142; --moss:#5A7152;
+  --stone:#6B7A6E; --slate:#4A4E48;
+  --glacier:#E8EDE7; --mist:#DCE3DA; --snow:#F7F9F6;
+  --larch:#C8763C; --larch-soft:#E5A572;
+  --gentian:#4A6FA5; --rock:#8A938399;
+  --line:#CAD3C6; --line-soft:#DDE4DA;
+  --water:#A9C7D9; --water-deep:#7BA7C4;
+  --shadow:0 2px 8px rgba(44,58,46,.10);
+  --shadow-lg:0 8px 28px rgba(44,58,46,.16);
+  --r:14px; --r-sm:10px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--snow);color:var(--slate);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden;}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+.en{display:none;}
+body.lang-en .cn{display:none;}
+body.lang-en .en{display:inline;}
+body.lang-en .en-block{display:block;}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#2C3A2E 0%,#3D5142 60%,#4A5D49 100%);color:var(--snow);padding:30px 20px 24px;}
+.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.18;}
+.langtoggle{position:absolute;top:16px;right:16px;z-index:5;display:flex;background:rgba(255,255,255,.14);border-radius:18px;padding:3px;backdrop-filter:blur(6px);}
+.langtoggle button{border:none;background:transparent;color:var(--glacier);font-family:var(--sans);font-size:12px;font-weight:700;padding:5px 12px;border-radius:14px;cursor:pointer;transition:all .2s;}
+.langtoggle button.on{background:var(--snow);color:var(--pine);}
+.hero .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--larch-soft);font-weight:600;position:relative;}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;margin:6px 0 4px;position:relative;letter-spacing:.5px;}
+.hero .sub{font-size:13px;color:var(--mist);position:relative;}
+.hero .meta{display:flex;gap:10px;margin-top:13px;position:relative;flex-wrap:wrap;}
+.hero .meta>span{font-size:12px;color:var(--glacier);display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px);}
+.hero .meta>span .cn,.hero .meta>span .en{display:inline;}
+body.lang-en .hero .meta>span .cn{display:none;}
+body:not(.lang-en) .hero .meta>span .en{display:none;}
+.mainnav{position:sticky;top:0;z-index:50;background:rgba(247,249,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft);display:flex;gap:6px;padding:9px 12px;overflow-x:auto;scrollbar-width:none;}
+.mainnav::-webkit-scrollbar{display:none;}
+.mainnav button{flex:0 0 auto;border:none;background:transparent;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--stone);padding:7px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:all .25s cubic-bezier(.4,0,.2,1);}
+.mainnav button.on{background:var(--pine);color:var(--snow);box-shadow:var(--shadow);}
+.panel{display:none;padding:18px 16px 8px;animation:fade .4s ease;}
+.panel.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.block-title{font-family:var(--serif);font-size:21px;color:var(--pine);font-weight:600;display:flex;align-items:center;gap:9px;margin:4px 0 3px;}
+.block-desc{font-size:13px;color:var(--stone);margin-bottom:16px;}
+.card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+.card-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--glacier);border-bottom:1px solid var(--line-soft);}
+.card-head .ic{font-size:17px;}
+.card-head h3{font-size:14px;font-weight:700;color:var(--spruce);flex:1;}
+.card-head .count{font-size:11px;color:var(--stone);background:#fff;padding:2px 9px;border-radius:12px;font-weight:600;border:1px solid var(--line);}
+.checkrow{display:flex;align-items:flex-start;gap:11px;padding:11px 15px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:background .2s;}
+.checkrow:last-child{border-bottom:none;}
+.checkrow:active{background:var(--snow);}
+.checkrow .box{flex:0 0 21px;width:21px;height:21px;border:2px solid var(--stone);border-radius:6px;margin-top:1px;position:relative;transition:all .25s cubic-bezier(.4,0,.2,1);}
+.checkrow .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
+.checkrow.done .box{background:var(--moss);border-color:var(--moss);}
+.checkrow.done .box::after{transform:rotate(45deg) scale(1);}
+.checkrow .txt{flex:1;font-size:14px;transition:all .25s;}
+.checkrow.done .txt{color:var(--rock);text-decoration:line-through;text-decoration-color:var(--line);}
+.resetbtn{font-size:12px;color:var(--stone);background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:18px;cursor:pointer;font-family:var(--sans);display:inline-flex;align-items:center;gap:5px;transition:all .2s;}
+.resetbtn:active{background:var(--glacier);}
+.progress-wrap{margin:2px 0 14px;}
+.progress-track{height:7px;background:var(--mist);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--moss),var(--larch));border-radius:10px;width:0;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.progress-txt{font-size:11px;color:var(--stone);margin-top:5px;text-align:right;}
+.daystrip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;}
+.daystrip::-webkit-scrollbar{display:none;}
+.daytab{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;text-align:center;min-width:62px;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;}
+.daytab .dnum{font-size:11px;color:var(--stone);font-weight:600;letter-spacing:.5px;}
+.daytab .ddate{font-size:13px;color:var(--spruce);font-weight:700;margin-top:1px;}
+.daytab .dwk{font-size:10px;color:var(--rock);margin-top:1px;}
+.daytab .dbed{position:absolute;top:-6px;right:-6px;font-size:13px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));}
+.daytab.on{background:var(--pine);border-color:var(--pine);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.daytab.on .dnum{color:var(--larch-soft);}
+.daytab.on .ddate,.daytab.on .dwk{color:var(--snow);}
+.dayhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.dayhead .route{font-family:var(--serif);font-size:19px;color:var(--pine);font-weight:600;line-height:1.25;}
+.dayhead .tagrow{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+.minitag{font-size:11px;padding:3px 9px;border-radius:12px;background:var(--glacier);color:var(--spruce);font-weight:600;}
+.wx{display:flex;background:var(--mist);border-radius:22px;padding:3px;flex:0 0 auto;}
+.wx button{border:none;background:transparent;font-family:var(--sans);font-size:12px;font-weight:600;padding:6px 11px;border-radius:18px;cursor:pointer;color:var(--stone);transition:all .25s;display:flex;align-items:center;gap:4px;}
+.wx button.sun.on{background:var(--larch);color:#fff;box-shadow:var(--shadow);}
+.wx button.rain.on{background:var(--gentian);color:#fff;box-shadow:var(--shadow);}
+.stay{display:flex;gap:11px;align-items:flex-start;background:linear-gradient(135deg,#EEF4EC,#E4EDE2);border:1px solid #C9D8C4;border-radius:var(--r);padding:12px 14px;margin:14px 0 4px;box-shadow:var(--shadow);}
+.stay.moveout{background:linear-gradient(135deg,#FBEEE4,#F6E3D2);border-color:#E8C5A0;}
+.stay .sbed{font-size:22px;flex:0 0 auto;margin-top:1px;}
+.stay .sinfo{flex:1;}
+.stay .sname{font-size:14px;font-weight:700;color:var(--spruce);}
+.stay .saddr{font-size:12px;color:var(--stone);margin-top:2px;line-height:1.5;}
+.stay .stip{font-size:12px;color:var(--slate);margin-top:5px;background:rgba(255,255,255,.6);border-radius:6px;padding:6px 9px;line-height:1.55;}
+.stay .snight{font-size:11px;font-weight:700;color:var(--larch);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 8px;display:inline-block;margin-top:7px;}
+.stay .slink{margin-top:7px;}
+.tl{position:relative;margin:18px 0 4px;padding-left:4px;}
+.tl-item{display:flex;gap:13px;position:relative;}
+.tl-rail{flex:0 0 16px;display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--moss);margin-top:5px;z-index:2;flex:0 0 auto;}
+.tl-dot.transit{border-color:var(--gentian);}
+.tl-dot.peak{border-color:var(--larch);background:var(--larch);}
+.tl-line{flex:1;width:2px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px);min-height:14px;margin:2px 0;}
+.tl-body{flex:1;padding-bottom:16px;}
+.tl-time{font-size:11px;font-weight:700;color:var(--larch);letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+.tl-title{font-size:14.5px;font-weight:600;color:var(--spruce);margin-top:1px;}
+.tl-sub{font-size:12.5px;color:var(--stone);margin-top:2px;}
+.tl-body.transit .tl-title{color:var(--gentian);font-weight:600;}
+.tl-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.metachip{font-size:11px;padding:2px 8px;border-radius:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px;}
+.metachip.dur{background:#EDF0EC;color:var(--spruce);}
+.metachip.fee{background:#FBEFE3;color:#A85A1E;}
+.metachip.free{background:#E7F2E9;color:#2A7A4A;}
+.linkrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.maplink,.sbblink{display:inline-flex;align-items:center;gap:4px;font-size:11px;text-decoration:none;padding:3px 9px;border-radius:12px;font-weight:600;}
+.maplink{color:var(--gentian);background:#EEF2F8;border:1px solid #D5E0EF;}
+.sbblink{color:#9A2A2A;background:#FBEAEA;border:1px solid #ECC9C9;}
+.maplink:active{background:#E0E9F5;}.sbblink:active{background:#F5DADA;}
+.routemap{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:14px;margin:6px 0 4px;box-shadow:var(--shadow);overflow-x:auto;}
+.routemap .rlabel{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--larch);font-weight:700;margin-bottom:8px;}
+.wxplan{border-radius:var(--r);padding:14px 15px;margin:14px 0 4px;border:1px solid var(--line-soft);box-shadow:var(--shadow);transition:all .35s;}
+.wxplan.sun{background:linear-gradient(135deg,#FDF6E8,#FBF0D8);border-color:#F0DCA8;}
+.wxplan.rain{background:linear-gradient(135deg,#EEF3F8,#E3ECF4);border-color:#C5D6E6;}
+.wxplan .ph{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.wxplan.sun .ph{color:#B5851C;}.wxplan.rain .ph{color:#3C5F82;}
+.wxplan .pbody{font-size:13px;color:var(--slate);line-height:1.65;}
+.pocket{margin-top:18px;}
+.acc{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r-sm);margin-bottom:9px;overflow:hidden;box-shadow:var(--shadow);}
+.acc-head{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;user-select:none;transition:background .2s;}
+.acc-head:active{background:var(--snow);}
+.acc-head .ai{font-size:17px;flex:0 0 auto;}
+.acc-head .at{flex:1;font-size:14px;font-weight:700;color:var(--spruce);}
+.acc-head .at small{display:block;font-size:11px;font-weight:500;color:var(--stone);margin-top:1px;}
+.acc-head .chev{width:9px;height:9px;border-right:2px solid var(--stone);border-bottom:2px solid var(--stone);transform:rotate(45deg);transition:transform .3s;flex:0 0 auto;margin-right:3px;}
+.acc.open .chev{transform:rotate(-135deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1);}
+.acc.open .acc-body{max-height:1600px;}
+.acc-inner{padding:2px 15px 15px;font-size:13px;color:var(--slate);line-height:1.7;}
+.acc-inner ul{list-style:none;}
+.acc-inner li{padding:7px 0;border-bottom:1px dashed var(--line-soft);display:flex;gap:8px;align-items:flex-start;}
+.acc-inner li:last-child{border-bottom:none;}
+.acc-inner li .b{color:var(--larch);flex:0 0 auto;font-weight:700;}
+.acc-inner li b{color:var(--spruce);}
+.acc-inner li .pr{color:var(--larch);font-weight:700;font-size:12px;white-space:nowrap;margin-left:auto;padding-left:8px;}
+.altbar{margin:4px 0 8px;}
+.altrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);}
+.altrow:last-child{border-bottom:none;}
+.altrow .alvl{flex:0 0 92px;font-size:11px;font-weight:700;color:var(--spruce);}
+.altrow .abar{flex:1;height:22px;border-radius:6px;position:relative;overflow:hidden;background:var(--mist);}
+.altrow .afill{height:100%;border-radius:6px;}
+.altrow .awear{flex:0 0 90px;font-size:11px;color:var(--stone);text-align:right;}
+.mapwrap{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+.maptools{display:flex;gap:5px;padding:10px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);background:var(--glacier);}
+.layerbtn{flex:1 1 22%;min-width:0;border:1px solid var(--line);background:#fff;color:var(--stone);font-family:var(--sans);font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:3px;}
+.layerbtn.on{background:var(--pine);color:#fff;border-color:var(--pine);}
+.mapcanvas{position:relative;width:100%;}
+.mapcanvas svg{display:block;width:100%;height:auto;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 12px;font-size:11px;color:var(--stone);border-top:1px solid var(--line-soft);}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legdot{width:9px;height:9px;border-radius:50%;}
+.endnote{text-align:center;font-size:12px;color:var(--rock);padding:24px 16px 8px;line-height:1.6;}
+.bigtip{background:var(--pine);color:var(--glacier);border-radius:var(--r);padding:15px 16px;font-size:13px;line-height:1.7;margin:10px 0 4px;}
+.bigtip b{color:var(--larch-soft);}
+@media(max-width:400px){.hero h1{font-size:26px;}body{font-size:14.5px;}}
+</style>
+</head>
+<body class="lang-cn">
+<header class="hero">
+  <svg class="topo" viewBox="0 0 400 200" preserveAspectRatio="none">
+    <path d="M0,160 Q60,120 100,140 T200,120 T300,135 T400,110" fill="none" stroke="#fff" stroke-width="1"/>
+    <path d="M0,175 Q70,140 110,158 T210,140 T310,152 T400,130" fill="none" stroke="#fff" stroke-width="1"/>
+    <path d="M0,145 Q50,100 95,122 T190,100 T295,118 T400,92" fill="none" stroke="#fff" stroke-width="1"/>
+    <path d="M0,120 L70,55 L120,95 L180,40 L240,90 L310,48 L400,100 L400,200 L0,200 Z" fill="#fff" opacity=".06"/>
+  </svg>
+  <div class="langtoggle">
+    <button class="cn-btn on" onclick="setLang('cn',this)">中</button>
+    <button class="en-btn" onclick="setLang('en',this)">EN</button>
+  </div>
+  <div class="eyebrow"><span class="cn">独自旅行 · 9 晚</span><span class="en">Solo Journey · 9 Nights</span></div>
+  <h1><span class="cn">瑞士旅行手账</span><span class="en">Switzerland Journal</span></h1>
+  <div class="sub">Switzerland · 28 Aug – 5 Sep 2026 · <span class="cn">日内瓦进出</span><span class="en">Geneva in/out</span></div>
+  <div class="meta">
+    <span>🚆 Swiss Travel Pass</span>
+    <span>🏔 <span class="cn">4 座城市</span><span class="en">4 cities</span></span>
+    <span>📴 <span class="cn">离线可用</span><span class="en">Offline</span></span>
+  </div>
+</header>
+<nav class="mainnav">
+  <button class="on" data-sec="trip">📅 <span class="cn">行程</span><span class="en">Trip</span></button>
+  <button data-sec="map">🗺️ <span class="cn">地图</span><span class="en">Map</span></button>
+  <button data-sec="prep">🎒 <span class="cn">行前</span><span class="en">Prep</span></button>
+  <button data-sec="post">🧹 <span class="cn">善后</span><span class="en">After</span></button>
+</nav>
+<section class="panel on" id="trip">
+  <div class="block-title">🗓️ <span class="cn">九日行程</span><span class="en">9-Day Itinerary</span></div>
+  <div class="block-desc"><span class="cn">点选每天查看时间线、住宿、天气预案和随身小口袋。右上角可切换中/英地名。</span><span class="en">Tap a day for timeline, lodging, weather plan and pocket guides. Toggle CN/EN top-right.</span></div>
+  <div class="daystrip" id="daystrip"></div>
+  <div id="dayview"></div>
+</section>
+<section class="panel" id="map">
+  <div class="block-title">🗺️ <span class="cn">行程总地图</span><span class="en">Route Map</span></div>
+  <div class="block-desc"><span class="cn">手绘地形风格 · 点按钮切换图层 · 离线可看，点城市跳到当天。</span><span class="en">Hand-drawn terrain style · toggle layers · works offline, tap a city to jump to that day.</span></div>
+  <div id="mapwrap"></div>
+  <div class="bigtip">💡 <b><span class="cn">路线逻辑：</span><span class="en">Route logic: </span></b><span class="cn">日内瓦落地直奔最远的采尔马特，再一路往回经因特拉肯、卢塞恩，9/5 从卢塞恩直接返日内瓦机场离境。Swiss Travel Pass 8 日（8/29–9/5）完整覆盖到离境当天。</span><span class="en">Land in Geneva, head straight to far Zermatt, loop back via Interlaken and Lucerne; on 5 Sep return directly from Lucerne to Geneva Airport. The 8-day Swiss Travel Pass (29 Aug–5 Sep) covers everything through departure.</span></div>
+</section>
+<section class="panel" id="prep">
+  <div class="block-title">🎒 <span class="cn">行前准备</span><span class="en">Pre-Trip</span></div>
+  <div class="block-desc"><span class="cn">出发前逐项勾掉，状态自动存在手机本地，关掉重开依然在。</span><span class="en">Check off before you go — saved locally, persists after closing.</span></div>
+  <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="prep-prog"></div></div><div class="progress-txt" id="prep-progtxt">0 / 0</div></div>
+  <div id="prep-lists"></div>
+  <div style="text-align:center;margin:8px 0 4px;"><button class="resetbtn" onclick="resetSection('prep')">↺ <span class="cn">重置行前清单</span><span class="en">Reset prep</span></button></div>
+</section>
+<section class="panel" id="post">
+  <div class="block-title">🧹 <span class="cn">行程善后</span><span class="en">After Trip</span></div>
+  <div class="block-desc"><span class="cn">回程与回国后别忘记的事，同样可勾选保存。</span><span class="en">Departure & post-return reminders, also saved.</span></div>
+  <div id="post-lists"></div>
+  <div style="text-align:center;margin:8px 0 4px;"><button class="resetbtn" onclick="resetSection('post')">↺ <span class="cn">重置善后清单</span><span class="en">Reset after</span></button></div>
+</section>
+<div class="endnote"><span class="cn">瑞士旅行手账 · 为单人离线使用打造<br>所有勾选状态保存在本机 · 无需联网</span><span class="en">Switzerland Journal · built for solo offline use<br>checkboxes saved on-device · no network needed</span></div>
+<script>
+/* bilingual helper: t(cn,en) returns span */
+function t(cn,en){return `<span class="cn">${cn}</span><span class="en">${en}</span>`;}
+const G=(lat,lng)=>`https://maps.google.com/?q=${lat},${lng}`;
+const SBB=(from,to)=>`https://www.sbb.ch/en/buying/pages/fahrplan/fahrplan.xhtml?nach=${encodeURIComponent(to)}&von=${encodeURIComponent(from)}`;
+
+/* STAYS — 1+2+4+1 */
+const STAYS={
+  geneva:{bed:"🛏️",name:t("日内瓦青旅 Geneva Hostel","Geneva Hostel"),addr:"Rue Rothschild 28-30, 1202 Genève",
+    tip:t("Check-in 15:00 起，24h前台，含早+免费日内瓦交通卡。从机场坐火车到Cornavin站下，步行约8分钟。","Check-in from 15:00, 24h desk, breakfast + free Geneva transport card included. From airport train to Cornavin, ~8 min walk."),
+    map:[46.2122,6.1490]},
+  zermatt:{bed:"🛏️",name:t("采尔马特青旅 Youth Hostel Zermatt","Youth Hostel Zermatt"),addr:"Staldenweg 5, 3920 Zermatt",
+    tip:t("含早。从火车站步行约15分钟上坡，重行李可先存门口再去山下逛。部分宿舍窗户能看马特洪峰。","Breakfast incl. ~15 min uphill walk from station; drop heavy bags first. Some dorms face the Matterhorn."),
+    map:[46.0150,7.7470]},
+  interlaken:{bed:"🛏️",name:t("因特拉肯 Backpackers Villa Sonnenhof","Backpackers Villa Sonnenhof"),addr:"Alpenstrasse 16, 3800 Interlaken",
+    tip:t("评分极高（9.6）。含早+免费当地公交卡。距东/西两站均约10分钟。宿舍无遮光帘，记得戴眼罩。","Top-rated (9.6). Breakfast + free local transit card. ~10 min from both stations. No blackout curtains — bring an eye mask."),
+    map:[46.6839,7.8633]},
+  lucerne:{bed:"🛏️",name:t("卢塞恩 Backpackers Lucerne – Barabas","Backpackers Lucerne – Barabas"),addr:"Löwengraben 18, 6004 Luzern",
+    tip:t("前监狱改建，牢房变客房，很有特色。老城中心，步行到卡佩尔桥约5分钟。不含早，但有厨房。","A converted former prison — cells are now rooms. Old-town centre, ~5 min to Chapel Bridge. No breakfast but kitchen available."),
+    map:[47.0521,8.3050]}
+};
+
+/* DAYS */
+const DAYS=[
+{
+  bed:"🛏️", n:"Day 1",date:"08/28",wk:t("周五","Fri"),
+  route:t("日内瓦 抵达","Arrive Geneva"),tags:[t("✈ 落地 19:20","✈ Land 19:20"),t("市区过夜","Night in Geneva")],
+  stay:"geneva",stayMode:"in",
+  tl:[
+    {t:"19:20",type:"transit",title:t("日内瓦机场 GVA 落地","Land at Geneva Airport (GVA)"),sub:t("Terminal 1 · 出关取行李。机场内有免费行李推车。","Terminal 1 · clear customs, collect bags. Free luggage carts inside."),map:[46.2381,6.1090],dur:t("约40分","~40 min")},
+    {t:"19:20–21:00",type:"transit",title:t("机场火车 → 市区 Cornavin","Airport train → Cornavin"),sub:t("机场地下站直达中央站约6分钟，每12分钟一班。落地买单程票CHF 3（通票明早才激活）。","Underground station, ~6 min to Cornavin, every 12 min. Buy CHF 3 single (pass activates tomorrow)."),sbb:["Genève-Aéroport","Genève"],dur:t("6分钟","6 min"),fee:"CHF 3"},
+    {t:"21:00",type:"",title:t("青旅 check-in · 简单晚餐","Hostel check-in · light dinner"),sub:t("Cornavin站步行约8分钟到青旅。超市买点吃的早点睡，倒时差。","~8 min walk from Cornavin. Grab supermarket food, sleep early for jet lag."),map:[46.2122,6.1490]}
+  ],
+  rmap:[t("✈ 机场","✈ Airport"),"Cornavin",t("青旅","Hostel")],
+  wx:{sun:t("落地当晚无硬性安排，天晴可去莱芒湖边看大喷泉（Jet d'Eau）夜景，离青旅约15分钟。","Nothing fixed tonight; if clear, walk to Lake Geneva for the Jet d'Eau at night, ~15 min from hostel."),
+      rain:t("直接休息。机场到市区全程室内+火车，雨天毫无影响。","Just rest. Airport-to-city is all indoor + train; rain doesn't matter.")},
+  alt:[[t("市区 375m","City 375m"),"#6B7A6E",55,t("长袖+薄外套","Long sleeve + light jacket")]],
+  see:[[t("莱芒湖 + 大喷泉","Lake Geneva + Jet d'Eau"),t("免费","Free"),t("夜景约30分钟","~30 min at night")],[t("花钟 Horloge Fleurie","Flower Clock"),t("免费","Free"),t("顺路5分钟","5 min en route")]],
+  bites:[[t("Cornavin站内 Migros/Coop 三明治、酸奶","Migros/Coop at Cornavin — sandwiches, yogurt"),"CHF 8-12"],[t("Genève 白葡萄酒（Chasselas）超市小瓶","Genève white wine (Chasselas), supermarket"),"CHF 6+"]],
+  shop:[[t("Läderach / Lindt 巧克力（站内，回程买不化）","Läderach / Lindt chocolate (in station)"),""]],
+  pocket:[[t("莱芒湖畔长椅看喷泉，带杯热乌龙发呆","Lakeside bench by the fountain, hot tea, unwind"),""],[t("英国花园花钟，湖边顺路","English Garden flower clock, lakeside"),""]],
+  ootd:t("日内瓦海拔低、湖边晚风凉。落地穿轻便长袖+一件薄外套即可。","Low altitude, breezy by the lake at night. Long sleeve + light jacket is enough.")
+},
+{
+  bed:"🛏️", n:"Day 2",date:"08/29",wk:t("周六","Sat"),
+  route:t("日内瓦 → 采尔马特","Geneva → Zermatt"),tags:[t("🚆 通票第1天","🚆 Pass Day 1"),t("换乘 Visp","Change at Visp")],
+  stay:"zermatt",stayMode:"in",
+  tl:[
+    {t:"09:00",type:"transit",title:t("Cornavin → Visp","Cornavin → Visp"),sub:t("IR直达，约2小时。坐右侧看莱芒湖+罗纳河谷。","IR direct, ~2 h. Sit on the right for Lake Geneva + Rhône valley."),sbb:["Genève","Visp"],dur:t("约2小时","~2 h"),free:1},
+    {t:"约11:10",type:"transit",title:t("Visp 换乘 MGB 登山列车","Change at Visp to MGB mountain train"),sub:t("换 Matterhorn Gotthard Bahn 上山，约1小时。站台同层换乘，跟人流走。","Change to Matterhorn Gotthard Bahn, ~1 h. Same-level platform, follow the crowd."),map:[46.2939,7.8810],dur:t("约1小时","~1 h"),free:1},
+    {t:"约12:15",type:"peak",title:t("抵达采尔马特（1620m）","Arrive Zermatt (1620m)"),sub:t("无汽车村庄，只有电动车。出站即见马特洪峰轮廓。","Car-free village, electric carts only. Matterhorn visible right outside."),map:[46.0207,7.7491]},
+    {t:"13:00",type:"",title:t("青旅存包 · Gorner 峡谷","Drop bags · Gorner Gorge"),sub:t("先存包再去 Gorner 峡谷木栈道（免费），村边步行约30分钟。","Drop bags, then Gorner Gorge boardwalk (free), ~30 min walk from village."),map:[46.0181,7.7556],dur:t("约1.5小时","~1.5 h"),free:1},
+    {t:"傍晚",type:"",title:t("Kirchplatz 教堂广场 · 晚餐","Kirchplatz · dinner"),sub:t("经典马特洪峰机位，日落方向打卡。","Classic Matterhorn viewpoint, sunset shot.")}
+  ],
+  rmap:[t("日内瓦","Geneva"),"Visp",t("采尔马特","Zermatt")],
+  wx:{sun:t("抵达后趁光线好去 Gorner 峡谷，傍晚 Kirchplatz 拍马特洪峰日照金山。","Gorner Gorge in good light, then golden-hour Matterhorn at Kirchplatz."),
+      rain:t("峡谷部分有顶可照常；或改逛镇上小店+提前去马特洪峰博物馆（室内，CHF 10）。","Gorge is partly covered; or browse shops + Matterhorn Museum indoors (CHF 10).")},
+  alt:[[t("采尔马特 1620m","Zermatt 1620m"),"#5A7152",50,t("长袖+软壳衣","Long sleeve + softshell")],[t("峡谷步道","Gorge trail"),"#6B7A6E",42,t("加防风层","+ windbreaker")]],
+  see:[[t("Gorner 峡谷 Gornergraben","Gorner Gorge"),"CHF 8",t("约1.5小时","~1.5 h")],[t("马特洪峰博物馆","Matterhorn Museum"),"CHF 12",t("约1小时（雨天备选）","~1 h, rainy-day option")],[t("Kirchplatz 教堂广场","Kirchplatz square"),t("免费","Free"),t("日落机位","Sunset spot")]],
+  bites:[[t("奶酪火锅 Fondue / 烤奶酪 Raclette（第一顿正餐）","Cheese Fondue / Raclette (first proper meal)"),"CHF 22-28"],[t("Walliser 黑面包+风干牛肉 Trockenfleisch（Coop）","Walliser rye bread + air-dried beef (Coop)"),"CHF 10"]],
+  shop:[[t("Bahnhofstrasse 马特洪峰造型巧克力/明信片","Matterhorn-shaped chocolate, Bahnhofstrasse"),""],[t("Victorinox 瑞士军刀（可刻字）","Victorinox Swiss knife (engraving)"),""]],
+  pocket:[[t("登山者墓地 Mountaineers' Cemetery，安静肃穆，免费","Mountaineers' Cemetery, quiet, free"),""],[t("河边长椅听牛铃发呆","Riverside bench, cowbells, unwind"),""]],
+  ootd:t("山村早晚凉（10°C上下），白天有太阳约18°C。软壳衣是核心，叠穿短袖+长袖。","Cool mornings/evenings (~10°C), sunny ~18°C by day. Softshell core, layer tee + long sleeve.")
+},
+{
+  bed:"🛏️", n:"Day 3",date:"08/30",wk:t("周日","Sun"),
+  route:t("采尔马特 · 戈尔内格拉特","Zermatt · Gornergrat"),tags:[t("🏔 通票50折","🏔 Pass 50% off"),t("齿轨登山","Cog railway")],
+  stay:"zermatt",stayMode:"stay",
+  tl:[
+    {t:"07:30",type:"peak",title:t("戈尔内格拉特齿轨火车（3089m）","Gornergrat cog railway (3089m)"),sub:t("约35分钟登顶，通票50折。29座雪山全景，含马特洪峰正面。","~35 min to top, 50% off with pass. Panorama of 29 peaks incl. Matterhorn."),map:[45.9836,7.7820],dur:t("山上2-3小时","2-3 h on top"),fee:"CHF 66→33"},
+    {t:"约10:00",type:"",title:t("Rotenboden 下车 · Riffelsee 徒步","Hike from Rotenboden · Riffelsee"),sub:t("下山在 Rotenboden 站下车，徒步至 Riffelberg 经过 Riffelsee 湖——马特洪峰倒影绝佳机位。","Get off at Rotenboden, hike to Riffelberg past Riffelsee — best Matterhorn reflection."),map:[45.9930,7.7680],dur:t("约1.5小时","~1.5 h"),free:1},
+    {t:"下午",type:"",title:t("马特洪峰博物馆 · 镇上","Matterhorn Museum · village"),sub:t("Matterhornmuseum（CHF 12）讲述1865年首登悲剧。","Matterhorn Museum (CHF 12) — the 1865 first-ascent tragedy."),map:[46.0192,7.7470]},
+    {t:"傍晚",type:"",title:t("周日市集 · 采买","Sunday market · groceries"),sub:t("Coop 采买明日早餐和路上干粮，休息腿脚。","Stock up at Coop for tomorrow, rest your legs.")}
+  ],
+  rmap:[t("采尔马特","Zermatt"),t("齿轨↑3089m","Cog↑3089m"),"Rotenboden",t("徒步↓","Hike↓")],
+  wx:{sun:t("早起冲顶！清晨云薄，Riffelsee 倒影最清晰，务必走这段徒步。","Go early! Thin morning clouds = clearest Riffelsee reflection. Don't skip the hike."),
+      rain:t("放弃观景台（云里看不到），改马特洪峰博物馆+镇上spa/温泉，或睡个好觉。山顶票可改天。","Skip the summit (cloud); do the museum + spa, or rest. Summit ticket can move to another day.")},
+  alt:[[t("Gornergrat 3089m","Gornergrat 3089m"),"#C8763C",92,t("羽绒+手套","Down + gloves")],[t("Riffelberg 2580m","Riffelberg 2580m"),"#8A7B5C",72,t("抓绒+防风","Fleece + wind")],[t("采尔马特 1620m","Zermatt 1620m"),"#5A7152",48,t("软壳衣","Softshell")]],
+  see:[[t("戈尔内格拉特 Gornergrat","Gornergrat"),"CHF 33*",t("含徒步约半天","incl. hike, ~½ day")],[t("Riffelsee 倒影湖","Riffelsee lake"),t("免费","Free"),t("徒步途中","On the hike")],[t("Sunnegga 缆车（备选）","Sunnegga funicular (option)"),"50%",t("4分钟到Leisee","4 min to Leisee")]],
+  bites:[[t("山顶自带三明治+热水（餐厅贵）","Bring sandwiches + hot water (summit pricey)"),"CHF 25+"],[t("下山后 Apfelstrudel 苹果卷+热巧克力","Apfelstrudel + hot chocolate after"),"CHF 10"]],
+  shop:[[t("Gornergrat 山顶纪念章/明信片（可盖戳寄出）","Gornergrat summit stamp / postcard (mail on site)"),""],[t("镇上手工木雕牛铃","Hand-carved cowbells in village"),""]],
+  pocket:[[t("Riffelsee 湖边坐下，等风停看倒影——全程最值得发呆处","Sit by Riffelsee, wait for stillness — the best spot to pause"),""],[t("提早下山可加 Sunnegga 看 Leisee 湖","If early, add Sunnegga for Leisee"),""]],
+  ootd:t("温差极大！谷底18°C，山顶0–3°C+大风。背包带齐：短袖打底→抓绒→防风外层+帽子手套。","Big swing! 18°C valley, 0–3°C windy summit. Pack: tee → fleece → windproof shell + hat/gloves.")
+},
+{
+  bed:"🛏️", n:"Day 4",date:"08/31",wk:t("周一","Mon"),
+  route:t("采尔马特 → 因特拉肯","Zermatt → Interlaken"),tags:[t("🚆 通票","🚆 Pass"),t("换乘 Visp","Change at Visp")],
+  stay:"interlaken",stayMode:"in",
+  tl:[
+    {t:"09:00",type:"transit",title:t("采尔马特 → Visp","Zermatt → Visp"),sub:t("MGB 下山约1小时。check out 前再看一眼马特洪峰。","MGB down, ~1 h. One last Matterhorn look before checkout."),sbb:["Zermatt","Visp"],dur:t("约1小时","~1 h"),free:1},
+    {t:"约10:10",type:"transit",title:t("Visp → 因特拉肯东站","Visp → Interlaken Ost"),sub:t("换 IC 列车约1小时10分，通票全覆盖。","Change to IC, ~1 h 10 min, fully covered."),sbb:["Visp","Interlaken Ost"],dur:t("约1小时10分","~1 h 10"),free:1},
+    {t:"约11:30",type:"",title:t("因特拉肯青旅 check-in","Interlaken hostel check-in"),sub:t("Villa Sonnenhof，含早+免费当地公交卡。","Villa Sonnenhof, breakfast + free local transit card."),map:[46.6839,7.8633]},
+    {t:"14:00",type:"peak",title:t("哈德昆观景台 Harder Kulm","Harder Kulm viewpoint"),sub:t("缆车8分钟（通票50折）。图恩湖+布里恩茨湖双湖全景。","Funicular 8 min (50% off). Twin-lake panorama: Thun + Brienz."),map:[46.7038,7.8590],dur:t("约2小时","~2 h"),fee:"CHF 38→19"},
+    {t:"傍晚",type:"",title:t("Aar 河边散步 · 超市补给","Aare walk · supermarket"),sub:t("为明后两天山区行程囤干粮。","Stock snacks for the next two mountain days.")}
+  ],
+  rmap:[t("采尔马特","Zermatt"),"Visp",t("因特拉肯","Interlaken"),"Harder Kulm"],
+  wx:{sun:t("下午直接上 Harder Kulm 看双湖，傍晚金色光线绝美。","Up Harder Kulm for the twin lakes; golden-hour light is stunning."),
+      rain:t("缆车照常但视野受限，改 Höhematte 草坪+室内购物，Harder Kulm 顺延到天晴。","Funicular runs but views limited; do Höhematte lawn + indoor shopping, postpone Harder Kulm.")},
+  alt:[[t("Harder Kulm 1322m","Harder Kulm 1322m"),"#7A8B6E",62,t("软壳衣+薄帽","Softshell + beanie")],[t("因特拉肯 567m","Interlaken 567m"),"#5A7152",40,t("长袖即可","Long sleeve ok")]],
+  see:[[t("哈德昆 Harder Kulm","Harder Kulm"),"CHF 19*",t("约2小时","~2 h")],[t("Höhematte 大草坪","Höhematte lawn"),t("免费","Free"),t("看滑翔伞","Watch paragliders")]],
+  bites:[[t("主街 Funky Chocolate Club（可现场做巧克力）","Funky Chocolate Club (make your own)"),"CHF 15+"],[t("Brienzersee 湖鱼 Felchen（湖边餐厅）","Brienzersee lake fish (Felchen)"),"CHF 25+"]],
+  shop:[[t("Kirchhofer 手表+纪念品大店","Kirchhofer watch & souvenir store"),""],[t("瑞士牛铃、八音盒 Spieluhr","Swiss cowbells, music boxes"),""]],
+  pocket:[[t("Höhematte 草坪躺着看滑翔伞从天而降，免费","Lie on Höhematte, watch paragliders land, free"),""],[t("Aar 河碧绿，沿河步道散步消食","Walk the turquoise Aare riverside"),""]],
+  ootd:t("谷底白天舒适（约20°C），Harder Kulm 顶上略凉风大。软壳衣+围巾足够。","Comfortable valley (~20°C), breezy on top. Softshell + scarf is enough.")
+},
+{
+  bed:"🛏️", n:"Day 5",date:"09/01",wk:t("周二","Tue"),
+  route:t("因特拉肯 · 雪朗峰/米伦","Interlaken · Schilthorn/Mürren"),tags:[t("🏔 通票50折","🏔 Pass 50% off"),t("007 取景地","007 location")],
+  stay:"interlaken",stayMode:"stay",
+  tl:[
+    {t:"07:00",type:"",title:t("出发前查天气","Check weather first"),sub:t("jungfrau.ch/meteo · 山顶晴朗才值得上。","jungfrau.ch/meteo · only worth it if the summit is clear."),map:[46.6839,7.8633]},
+    {t:"08:00",type:"transit",title:t("火车→Lauterbrunnen→巴士→Stechelberg","Train→Lauterbrunnen→bus→Stechelberg"),sub:t("通票覆盖。再换缆车经 Gimmelwald–Mürren–Birg 上雪朗峰。","Covered by pass. Then cable car via Gimmelwald–Mürren–Birg to Schilthorn."),sbb:["Interlaken Ost","Stechelberg"],dur:t("约1小时","~1 h"),free:1},
+    {t:"09:00–14:00",type:"peak",title:t("雪朗峰 Piz Gloria（2970m）","Schilthorn Piz Gloria (2970m)"),sub:t("360°看艾格/僧侣/少女峰三峰。旋转餐厅、007展览。中途 Birg 站 Thrill Walk 悬崖栈道（免费）。","360° of Eiger/Mönch/Jungfrau. Revolving restaurant, 007 exhibit. Thrill Walk cliff path at Birg (free)."),map:[46.5577,7.8351],dur:t("约4-5小时","~4-5 h"),fee:"CHF 85→42"},
+    {t:"下午",type:"",title:t("米伦 Mürren 悬崖小镇","Mürren cliff village"),sub:t("无公路可达的世外小镇，比因特拉肯原始。","Car-free, road-inaccessible village; more rugged than Interlaken."),map:[46.5586,7.8924]},
+    {t:"返程",type:"transit",title:t("Grütschalp 缆车+火车回因特拉肯","Grütschalp cable car + train back"),sub:t("通票覆盖。","Covered by pass."),sbb:["Mürren","Interlaken Ost"],free:1}
+  ],
+  rmap:[t("因特拉肯","Interlaken"),"Lauterbrunnen","Stechelberg",t("雪朗峰2970m","Schilthorn"),"Mürren"],
+  wx:{sun:t("全力上雪朗峰，三峰全景+Thrill Walk 悬崖栈道，值回票价。","Go for Schilthorn — three-peak panorama + Thrill Walk, worth every franc."),
+      rain:t("雪朗峰云雾无意义。改 Plan B：Lauterbrunnen 山谷瀑布（Staubbach + Trümmelbach 冰川瀑布，部分室内），雨中瀑布更壮观。","Schilthorn pointless in cloud. Plan B: Lauterbrunnen waterfalls (Staubbach + Trümmelbach, partly indoor) — even better in rain.")},
+  alt:[[t("雪朗峰 2970m","Schilthorn 2970m"),"#C8763C",90,t("羽绒+手套帽","Down + gloves/hat")],[t("Mürren 1638m","Mürren 1638m"),"#7A8B6E",55,t("抓绒+防风","Fleece + wind")],[t("谷底 800m","Valley 800m"),"#5A7152",42,t("软壳衣","Softshell")]],
+  see:[[t("雪朗峰 Piz Gloria","Schilthorn Piz Gloria"),"CHF 42*",t("约4-5小时","~4-5 h")],[t("Thrill Walk 悬崖栈道（Birg）","Thrill Walk cliff path (Birg)"),t("免费","Free"),t("约30分钟","~30 min")],[t("米伦 Mürren 小镇","Mürren village"),t("免费","Free"),t("约1小时","~1 h")]],
+  bites:[[t("Piz Gloria 旋转餐厅 007 早餐（有梗）","Piz Gloria 007 breakfast (for the meme)"),"CHF 30+"],[t("Mürren 咖啡馆自制苹果派","Mürren café apple pie"),"CHF 8"]],
+  shop:[[t("雪朗峰 007 主题纪念品（限定）","Schilthorn 007 souvenirs (exclusive)"),""],[t("Mürren 木刻、羊毛制品","Mürren woodwork, wool goods"),""]],
+  pocket:[[t("Birg 站 Thrill Walk 玻璃栈道+悬空步道，刺激免费","Birg Thrill Walk glass + suspended path, thrilling & free"),""],[t("Mürren 找面朝三峰的长椅，几乎没游客","Mürren bench facing the three peaks, near-empty"),""]],
+  ootd:t("全天高海拔，温差最极端。山顶0°C有风，谷底20°C。羽绒+抓绒+防风三层必带，加帽子手套。","Highest, most extreme swing. 0°C windy top, 20°C valley. Down + fleece + shell, plus hat/gloves.")
+},
+{
+  bed:"🛏️", n:"Day 6",date:"09/02",wk:t("周三","Wed"),
+  route:t("因特拉肯 · 格林德瓦 First","Interlaken · Grindelwald First"),tags:[t("🏔 通票50折","🏔 Pass 50% off"),t("高山徒步","Alpine hike")],
+  stay:"interlaken",stayMode:"stay",
+  tl:[
+    {t:"09:00",type:"transit",title:t("因特拉肯东站 → 格林德瓦","Interlaken Ost → Grindelwald"),sub:t("约35分钟，通票覆盖。","~35 min, covered by pass."),sbb:["Interlaken Ost","Grindelwald"],dur:t("约35分钟","~35 min"),free:1},
+    {t:"09:45",type:"peak",title:t("菲斯特山 First（2168m）","Grindelwald-First (2168m)"),sub:t("缆车上山（通票50折）。First Cliff Walk 悬崖步道。","Gondola up (50% off). First Cliff Walk."),map:[46.6590,8.0540],dur:t("缆车25分钟","25 min gondola"),fee:"CHF 64→32"},
+    {t:"上午–午后",type:"",title:t("Bachalpsee 高山湖徒步","Bachalpsee alpine lake hike"),sub:t("往返约1.5h，路况好。湖面倒映雪山，明信片级。近看艾格北壁。","Round trip ~1.5 h, good path. Peaks mirrored in the lake; Eiger North Face up close."),map:[46.6661,8.0286],dur:t("约1.5小时","~1.5 h"),free:1},
+    {t:"下午",type:"",title:t("格林德瓦村 · 艾格全景步道","Grindelwald village · Eiger trail"),sub:t("小镇漫步，对面就是艾格北壁。","Village stroll facing the Eiger North Face."),map:[46.6243,8.0414]},
+    {t:"返程",type:"transit",title:t("格林德瓦 → 因特拉肯","Grindelwald → Interlaken"),sub:t("约35分钟。","~35 min."),sbb:["Grindelwald","Interlaken Ost"],free:1}
+  ],
+  rmap:[t("因特拉肯","Interlaken"),t("格林德瓦","Grindelwald"),t("First缆车","First gondola"),"Bachalpsee"],
+  wx:{sun:t("上 First 走 Bachalpsee，高山湖倒影必须晴天。","Up First, hike Bachalpsee — the lake reflection needs sun."),
+      rain:t("First 视野差，改格林德瓦村+艾格北壁观景，或回因特拉肯泡spa。徒步路滑不建议雨天。","Poor First views; do the village + Eiger viewing, or spa in Interlaken. Trails slippery in rain.")},
+  alt:[[t("First 2168m","First 2168m"),"#9A7B4C",70,t("抓绒+防风+帽","Fleece+wind+hat")],[t("Bachalpsee 2265m","Bachalpsee 2265m"),"#8A7B5C",74,t("加手套","+ gloves")],[t("格林德瓦 1034m","Grindelwald 1034m"),"#5A7152",46,t("软壳衣","Softshell")]],
+  see:[[t("菲斯特山 First","Grindelwald-First"),"CHF 32*",t("约半天","~½ day")],[t("Bachalpsee 高山湖","Bachalpsee lake"),t("免费","Free"),t("徒步1.5小时","1.5 h hike")],[t("First Cliff Walk","First Cliff Walk"),t("免费","Free"),t("约20分钟","~20 min")]],
+  bites:[[t("格林德瓦村 Rösti 煎土豆饼+煎蛋","Grindelwald Rösti + fried egg"),"CHF 18+"],[t("First 山顶热红酒/热巧克力","First summit mulled wine / hot choc"),"CHF 8"]],
+  shop:[[t("格林德瓦本地奶酪 Alpkäse（农场直供）","Grindelwald Alpkäse (farm-direct)"),""],[t("木雕工艺品、登山主题明信片","Woodwork, climbing postcards"),""]],
+  pocket:[[t("Bachalpsee 湖边石头坐下，整条徒步的高潮","Sit on a rock by Bachalpsee — the hike's peak moment"),""],[t("First 有滑索/卡丁车，时间多可玩","First has zipline/cart if time allows"),""]],
+  ootd:t("徒步日，分层穿搭+排汗内层。First 顶凉、运动起来热，易穿脱的拉链款最佳。徒步鞋必穿。","Hiking day: layers + wicking base. Cool on top, warm moving — zip layers win. Hiking boots a must.")
+},
+{
+  bed:"🛏️", n:"Day 7",date:"09/03",wk:t("周四","Thu"),
+  route:t("因特拉肯 · 瀑布+图恩湖","Interlaken · Falls + Lake Thun"),tags:[t("🚢 游船免费","🚢 Free cruise"),t("轻松日","Easy day")],
+  stay:"interlaken",stayMode:"stay",
+  tl:[
+    {t:"09:30",type:"transit",title:t("火车 → Lauterbrunnen 山谷","Train → Lauterbrunnen valley"),sub:t("约20分钟。Staubbach 瀑布（300m，免费）就在村口。","~20 min. Staubbach Falls (300 m, free) at the village entrance."),sbb:["Interlaken Ost","Lauterbrunnen"],dur:t("约20分钟","~20 min"),free:1},
+    {t:"上午",type:"",title:t("Trümmelbach 冰川瀑布","Trümmelbach Falls"),sub:t("全球唯一可进入山体内部的冰川瀑布。巴士约10分钟。","World's only glacier falls inside a mountain. ~10 min by bus."),map:[46.5806,7.9111],dur:t("约1小时","~1 h"),fee:"CHF 14"},
+    {t:"午后",type:"transit",title:t("图恩湖游船（因特拉肯西→图恩）","Lake Thun cruise (West → Thun)"),sub:t("约1小时，通票免费。碧蓝湖水+雪山背景，甲板吹风。","~1 h, free with pass. Turquoise water, snow-peak backdrop, deck breeze."),map:[46.6815,7.8513],dur:t("约1小时","~1 h"),free:1},
+    {t:"下午",type:"",title:t("图恩 Thun 古城+城堡","Thun old town + castle"),sub:t("图恩城堡（CHF 12），中世纪老城闲逛。","Thun Castle (CHF 12), medieval old town."),map:[46.7580,7.6280],dur:t("约2小时","~2 h"),fee:"CHF 12"},
+    {t:"返程",type:"transit",title:t("火车回因特拉肯","Train back to Interlaken"),sub:t("收拾行李，明天换城市。","Pack up — new city tomorrow."),sbb:["Thun","Interlaken West"],free:1}
+  ],
+  rmap:[t("因特拉肯","Interlaken"),"Lauterbrunnen",t("图恩湖游船","Lake Thun"),t("图恩古城","Thun")],
+  wx:{sun:t("游船+古城完美的轻松晴天安排，甲板上晒太阳。","Cruise + old town: a perfect easy sunny day, sunbathe on deck."),
+      rain:t("Trümmelbach 在山体内不受影响；游船有室内舱；图恩城堡室内。雨天照样顺畅。","Trümmelbach is inside the mountain; cruise has indoor cabin; castle indoor. Rain-proof day.")},
+  alt:[[t("图恩湖 558m","Lake Thun 558m"),"#6B7A6E",42,t("长袖+防风(船上风大)","Long sleeve + wind (deck)")],[t("山谷 800m","Valley 800m"),"#5A7152",44,t("软壳衣","Softshell")]],
+  see:[[t("Staubbach 瀑布","Staubbach Falls"),t("免费","Free"),t("村口20分钟","20 min")],[t("Trümmelbach 冰川瀑布","Trümmelbach Falls"),"CHF 14",t("约1小时","~1 h")],[t("图恩城堡 Thun Castle","Thun Castle"),"CHF 12",t("约1小时","~1 h")]],
+  bites:[[t("图恩咖啡馆 Meringue 蛋白霜+双倍奶油","Thun café meringue + double cream"),"CHF 10"],[t("游船小卖部热饮","Cruise kiosk hot drinks"),"CHF 5"]],
+  shop:[[t("图恩上层步道 Obere Hauptgasse 屋顶人行道手工店","Thun's rooftop-walkway craft shops"),""],[t("Lauterbrunnen 瀑布主题明信片","Lauterbrunnen waterfall postcards"),""]],
+  pocket:[[t("图恩湖边公园喂天鹅、看帆船","Lake Thun park — swans and sailboats"),""],[t("Lauterbrunnen 抬头数瀑布（山谷有72条）","Lauterbrunnen — count the 72 valley waterfalls"),""]],
+  ootd:t("轻松日，谷底温暖（20°C）。船上风大带件防风外套。普通运动鞋即可。","Easy day, warm valley (20°C). Windy on deck — bring a windbreaker. Sneakers fine.")
+},
+{
+  bed:"🛏️", n:"Day 8",date:"09/04",wk:t("周五","Fri"),
+  route:t("因特拉肯 → 卢塞恩","Interlaken → Lucerne"),tags:[t("🚆 景观列车","🚆 Scenic train"),t("🏔 瑞吉山","🏔 Rigi")],
+  stay:"lucerne",stayMode:"in",
+  tl:[
+    {t:"09:30",type:"transit",title:t("卢塞恩-因特拉肯快线","Luzern-Interlaken Express"),sub:t("约1小时50分，过布吕尼山口+布里恩茨湖。坐右侧。通票覆盖。","~1 h 50, over Brünig Pass + Lake Brienz. Sit right. Covered by pass."),sbb:["Interlaken Ost","Luzern"],dur:t("约1小时50分","~1 h 50"),free:1},
+    {t:"约11:20",type:"",title:t("卢塞恩 check-in · 老城","Lucerne check-in · old town"),sub:t("Barabas（前监狱）。卡佩尔桥+水塔+狮子纪念碑，步行可达。","Barabas (former prison). Chapel Bridge + Water Tower + Lion Monument, all walkable."),map:[47.0521,8.3050]},
+    {t:"14:00",type:"peak",title:t("瑞吉山 Rigi Kulm（1798m）","Rigi Kulm (1798m)"),sub:t("游船到 Vitznau + 齿轨火车登顶。⭐ 通票全程100%免费（船+齿轨都免）。山顶看阿尔卑斯群峰。","Boat to Vitznau + cog train up. ⭐ 100% free with pass (boat + cog). Alpine panorama on top."),map:[47.0573,8.4852],dur:t("约半天","~½ day"),free:1},
+    {t:"傍晚",type:"",title:t("返回卢塞恩 · 湖边散步","Back to Lucerne · lakeside"),sub:t("卡佩尔桥夜景。","Chapel Bridge at night.")}
+  ],
+  rmap:[t("因特拉肯","Interlaken"),t("景观列车","Scenic"),t("卢塞恩","Lucerne"),"Vitznau",t("瑞吉山1798m","Rigi")],
+  wx:{sun:t("瑞吉山看群峰+落日，通票全免不上白不上。","Rigi for peaks + sunset — free with pass, don't miss it."),
+      rain:t("瑞吉山云雾改室内：卢塞恩老城+卡佩尔桥（有顶廊桥，雨天别有风情），或交通博物馆提前到今天。","Cloudy Rigi → indoor: old town + covered Chapel Bridge (charming in rain), or do the Transport Museum today.")},
+  alt:[[t("瑞吉山 1798m","Rigi 1798m"),"#7A8B6E",62,t("抓绒+防风","Fleece + wind")],[t("卢塞恩 436m","Lucerne 436m"),"#5A7152",40,t("长袖+薄外套","Long sleeve + jacket")]],
+  see:[[t("瑞吉山 Rigi Kulm","Rigi Kulm"),t("免费*","Free*"),t("约半天","~½ day")],[t("卡佩尔桥 Kapellbrücke","Chapel Bridge"),t("免费","Free"),t("约30分钟","~30 min")],[t("狮子纪念碑 Löwendenkmal","Lion Monument"),t("免费","Free"),t("约20分钟","~20 min")]],
+  bites:[[t("Birchermüesli 瑞士燕麦（发源地附近）","Birchermüesli (near its birthplace)"),"CHF 10"],[t("Luzerner Chügelipastete 酥皮肉派","Luzerner Chügelipastete (puff-pastry pie)"),"CHF 22+"]],
+  shop:[[t("卡佩尔桥头 Bucherer 钟表行","Bucherer watches by Chapel Bridge"),""],[t("Löwenplatz 瑞士军刀+八音盒老店","Swiss knives + music boxes, Löwenplatz"),""]],
+  pocket:[[t("卡佩尔桥慢走，看桥上古画","Stroll Chapel Bridge, study the old paintings"),""],[t("Musegg 城墙9塔，可登顶免费俯瞰，人少","Musegg Wall — 9 towers, free climb, few people"),""]],
+  ootd:t("卢塞恩低海拔温暖。瑞吉山顶凉，备抓绒+防风。城里走路多，舒适鞋。","Warm low Lucerne. Cool on Rigi — fleece + wind. Lots of walking — comfy shoes.")
+},
+{
+  bed:"✈️", n:"Day 9",date:"09/05",wk:t("周六","Sat"),
+  route:t("卢塞恩 → 日内瓦 离境","Lucerne → Geneva · Departure"),tags:[t("🚆 通票末日","🚆 Pass last day"),t("✈ 离境 21:20","✈ Depart 21:20")],
+  stay:"lucerne",stayMode:"out",
+  tl:[
+    {t:"上午",type:"",title:t("瑞士交通博物馆","Swiss Museum of Transport"),sub:t("瑞士最受欢迎博物馆，通票免费。飞机火车船全有，约1.5–2h。","Switzerland's most-visited museum, free with pass. Planes/trains/boats, ~1.5–2 h."),map:[47.0539,8.3353],dur:t("约1.5-2小时","~1.5-2 h"),free:1},
+    {t:"午后",type:"",title:t("午餐 · 取行李 check out","Lunch · collect bags · check out"),sub:t("行李可存卢塞恩站。","Bags can be stored at Lucerne station."),map:[47.0502,8.3103]},
+    {t:"约15:00",type:"transit",title:t("卢塞恩 → 日内瓦机场","Lucerne → Geneva Airport"),sub:t("⭐ 直达IC约3小时15分，通票覆盖（末日有效）。坐右侧看湖区。","⭐ Direct IC ~3 h 15, covered (valid last day). Sit right for the lakes."),sbb:["Luzern","Genève-Aéroport"],dur:t("约3小时15分","~3 h 15"),free:1},
+    {t:"约18:15",type:"transit",title:t("抵达日内瓦机场 GVA","Arrive Geneva Airport (GVA)"),sub:t("火车站在航站楼地下，直接上楼值机。国际航班建议提前3小时。","Station is under the terminal — go straight up to check in. Arrive 3 h early for international.")},
+    {t:"21:20",type:"peak",title:t("✈ EK084 起飞回程","✈ EK084 departs"),sub:t("飞迪拜转 EK304 回浦东。当天离境，无滞留。","To Dubai, connect EK304 to Shanghai. Same-day departure, no overstay."),map:[46.2381,6.1090]}
+  ],
+  rmap:[t("卢塞恩","Lucerne"),t("直达IC","Direct IC"),t("日内瓦机场","GVA"),t("✈ 离境","Depart")],
+  wx:{sun:t("上午交通博物馆，从容午餐后赶车。留足缓冲。","Museum in the morning, relaxed lunch, then the train. Keep a buffer."),
+      rain:t("交通博物馆全室内一整天都行；离境流程全室内，雨天无碍。预留充足时间。","Transport Museum is fully indoor; departure is all indoor. Rain-proof. Leave ample time.")},
+  alt:[[t("卢塞恩 436m","Lucerne 436m"),"#6B7A6E",44,t("长袖+薄外套(机上冷备外套)","Long sleeve + jacket (cold on plane)")]],
+  see:[[t("瑞士交通博物馆","Swiss Transport Museum"),t("免费*","Free*"),t("约1.5-2小时","~1.5-2 h")]],
+  bites:[[t("卢塞恩站买路上吃的瑞士卷+水","Lucerne station — Swiss roll + water for the ride"),"CHF 8"],[t("GVA 免税最后补货巧克力","Last chocolate run at GVA duty-free"),""]],
+  shop:[[t("GVA 免税：Toblerone / Lindt / Läderach","GVA duty-free: Toblerone / Lindt / Läderach"),""],[t("瑞士军刀（托运）、手表","Swiss knife (checked bag), watches"),""]],
+  pocket:[[t("车上靠窗看湖区，最后的瑞士风景","Window seat for the lakes — last Swiss views"),""],[t("机场提前到，安静角落喝杯瑞士咖啡告别","Arrive early, a quiet corner + Swiss coffee farewell"),""]],
+  ootd:t("离境日穿舒适耐久的一套，飞机上冷，外套放手边。重物尽量托运，登机轻装。","Comfortable durable outfit; cold on the plane, jacket within reach. Check heavy items, board light.")
+}
+];
+
+const PREP=[
+  {ic:"🛂",title:t("必带证件 & 文件","Documents"),items:[
+    t("护照原件（有效期>旅行结束6个月）","Passport (valid >6 mo after trip)"),
+    t("申根签证页确认 / 打印行程单","Schengen visa + printed itinerary"),
+    t("机票行程单 EK305/083/084/304","Flight itinerary EK305/083/084/304"),
+    t("旅行医疗保险单（€3万+，含申根字样）","Travel medical insurance (€30k+, Schengen)"),
+    t("4家青旅预订确认（打印或截图离线）","4 hostel confirmations (printed/offline)"),
+    t("护照+签证复印件1份（与原件分开放）","Passport+visa copies (kept separate)"),
+    t("证件照2张（备用）","2 passport photos (spare)"),
+    t("少量欧元/瑞郎现金+银行卡","Some EUR/CHF cash + bank card")
+  ]},
+  {ic:"🥾",title:t("户外 & 徒步装备","Outdoor & Hiking"),items:[
+    t("KEEN 徒步鞋（已磨合，别穿新鞋）","KEEN hiking boots (broken in)"),
+    t("软壳衣（核心层，每天都用）","Softshell (core layer, daily)"),
+    t("轻量羽绒/厚抓绒（山顶0°C用）","Light down/thick fleece (0°C summits)"),
+    t("防风防水冲锋衣外层","Waterproof shell jacket"),
+    t("帽子 + 手套 + 围巾（山顶必备）","Hat + gloves + scarf (summits)"),
+    t("排汗速干内层2-3套","2-3 wicking base layers"),
+    t("太阳镜 + SPF50+（雪地反射强）","Sunglasses + SPF50+ (snow glare)"),
+    t("小号登山背包（装水+午餐+衣物层）","Daypack (water+lunch+layers)"),
+    t("保温水壶（瑞士自来水可直饮）","Insulated bottle (tap water is drinkable)")
+  ]},
+  {ic:"🔌",title:t("数码 & 充电","Tech & Charging"),items:[
+    t("手机 + 充电线","Phone + cable"),
+    t("瑞士专用转换插头 Type J（与欧标不同！）","Swiss Type J adapter (differs from EU!)"),
+    t("充电宝（≤100Wh，随身不托运）","Power bank (≤100Wh, carry-on)"),
+    t("相机 + 备用电池（低温掉电快，贴身保暖）","Camera + spare battery (keep warm)"),
+    t("eSIM 或欧洲流量卡（提前装好）","eSIM / EU data SIM (set up ahead)"),
+    t("耳机（长途飞行+火车）","Earphones (flights + trains)")
+  ]},
+  {ic:"💊",title:t("洗漱 & 药品","Toiletries & Meds"),items:[
+    t("常用药（感冒/肠胃/止痛/创可贴）","Basic meds (cold/stomach/pain/plasters)"),
+    t("高原反应备药（山顶3000m）","Altitude meds (3000m summits)"),
+    t("晕车药（盘山火车/缆车）","Motion-sickness pills"),
+    t("旅行装洗漱用品（青旅多不提供）","Travel toiletries (hostels rarely provide)"),
+    t("快干毛巾（部分青旅需自带）","Quick-dry towel"),
+    t("眼罩+耳塞（Villa宿舍无遮光帘）","Eye mask + earplugs (Villa has no blackout)"),
+    t("润唇膏+保湿霜（高山干燥）","Lip balm + moisturizer (dry alpine air)")
+  ]}
+];
+const PREP_DO=[
+  {ic:"✅",title:t("出发前必做","Before You Go"),items:[
+    t("买好 Swiss Travel Pass 8日票","Buy 8-day Swiss Travel Pass"),
+    t("下载 SBB Mobile App + 离线时刻表","Download SBB Mobile + offline timetable"),
+    t("下载 Google Maps 瑞士离线地图","Download Google Maps offline (Switzerland)"),
+    t("雪朗峰若需预约提前订时段","Pre-book Schilthorn slot if required"),
+    t("4家青旅预订确认，截图存离线","Confirm 4 hostels, save offline"),
+    t("买好境外旅行医疗保险","Get travel medical insurance"),
+    t("银行卡开通境外支付/通知出行","Enable card abroad / notify bank"),
+    t("告知家人行程+航班号，共享定位","Share itinerary+flights+location with family"),
+    t("存好紧急联系：使馆、保险救援电话","Save emergencies: embassy, insurance hotline")
+  ]}
+];
+const POST=[
+  {ic:"🧾",title:t("机场离境 & 退税","Departure & Tax Refund"),items:[
+    t("日内瓦机场办退税（购物满CHF 300+海关盖章）","Geneva tax refund (CHF 300+, customs stamp)"),
+    t("退税单+小票+商品备查","Keep refund form + receipts + goods"),
+    t("国际航班提前3小时到 GVA","Arrive GVA 3 h before international flight"),
+    t("免税最后补货（巧克力/手表）","Last duty-free run (chocolate/watch)")
+  ]},
+  {ic:"📋",title:t("销签 & 材料","Visa Closeout"),items:[
+    t("保留登机牌、酒店账单（部分使馆销签要）","Keep boarding passes + hotel bills"),
+    t("保留通票/车票截图作为出行证明","Keep pass/ticket screenshots as proof"),
+    t("护照入出境章拍照存档","Photograph passport entry/exit stamps")
+  ]},
+  {ic:"😴",title:t("回国善后","Back Home"),items:[
+    t("倒时差：按当地作息，白天多晒太阳","Beat jet lag: local schedule, daytime sun"),
+    t("整理照片+手账写游记","Sort photos + write the journal"),
+    t("信用卡账单核对（汇率）","Check card statements (FX rates)"),
+    t("给帮忙的人带的手信分送","Hand out souvenirs")
+  ]}
+];
+
+/* MAP cities — on a 340x460 hand-drawn Switzerland */
+const CITIES=[
+  {name:t("日内瓦","Geneva"),x:62,y:330,day:0,alt:"375m"},
+  {name:t("采尔马特","Zermatt"),x:150,y:380,day:1,alt:"1620m"},
+  {name:t("因特拉肯","Interlaken"),x:182,y:262,day:3,alt:"567m"},
+  {name:t("卢塞恩","Lucerne"),x:232,y:192,day:7,alt:"436m"}
+];
+/* nearby/optional cities for the "周边" layer */
+const NEARBY=[
+  {name:t("洛桑","Lausanne"),x:92,y:300,note:t("奥运博物馆,葡萄园梯田","Olympic Museum, vineyards")},
+  {name:t("蒙特勒","Montreux"),x:108,y:320,note:t("西庸城堡,爵士音乐节","Chillon Castle, jazz")},
+  {name:t("伯尔尼","Bern"),x:158,y:222,note:t("首都,老城世界遗产","Capital, UNESCO old town")},
+  {name:t("苏黎世","Zurich"),x:262,y:150,note:t("最大城市,湖滨","Largest city, lakefront")},
+  {name:t("布里格","Brig"),x:178,y:352,note:t("采尔马特门户,Stockalper宫","Zermatt gateway")},
+  {name:t("格施塔德","Gstaad"),x:130,y:300,note:t("高端度假小镇","Upscale resort town")}
+];
+/* mountains for terrain/feature layer */
+const PEAKS=[
+  {name:t("马特洪峰","Matterhorn"),x:150,y:400,h:"4478m"},
+  {name:t("少女峰","Jungfrau"),x:190,y:285,h:"4158m"},
+  {name:t("雪朗峰","Schilthorn"),x:172,y:290,h:"2970m"},
+  {name:t("瑞吉山","Rigi"),x:248,y:200,h:"1798m"}
+];
+
+/* ============ STORAGE ============ */
+const LS="swissJournal_v2";
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return{};}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function getChk(id){return !!state[id];}
+function setChk(id,v){state[id]=v;save();}
+function getWx(d){return state["wx_"+d]||"sun";}
+function setWx(d,v){state["wx_"+d]=v;save();}
+
+/* ============ LANG ============ */
+function setLang(l,btn){
+  document.body.className="lang-"+l;
+  document.querySelectorAll(".langtoggle button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  state.lang=l;save();
+  renderDay();renderMap();updateProg();
+}
+
+/* ============ DAY STRIP ============ */
+let curDay=0;
+function renderStrip(){
+  document.getElementById("daystrip").innerHTML=DAYS.map((d,i)=>`<div class="daytab ${i===curDay?'on':''}" onclick="selDay(${i})">
+    <span class="dbed">${d.bed}</span>
+    <div class="dnum">${d.n}</div><div class="ddate">${d.date}</div><div class="dwk">${d.wk}</div></div>`).join("");
+}
+function selDay(i){curDay=i;renderStrip();renderDay();
+  const s=document.getElementById("daystrip");
+  if(s.children[i])s.children[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+function mapBtn(c){return c?`<a class="maplink" href="${G(c[0],c[1])}" target="_blank" rel="noopener">📍 ${L("导航","Map")}</a>`:"";}
+function sbbBtn(s){return s?`<a class="sbblink" href="${SBB(s[0],s[1])}" target="_blank" rel="noopener">🚆 ${L("时刻表","Timetable")}</a>`:"";}
+function L(cn,en){return state.lang==="en"?en:cn;}
+
+function renderDay(){
+  const d=DAYS[curDay];const wx=getWx(curDay);const S=STAYS[d.stay];
+  const tl=d.tl.map((it,idx)=>{
+    const last=idx===d.tl.length-1;
+    let meta="";
+    if(it.dur||it.fee||it.free){
+      meta='<div class="tl-meta">';
+      if(it.dur)meta+=`<span class="metachip dur">⏱ ${it.dur}</span>`;
+      if(it.free)meta+=`<span class="metachip free">${L("通票免费","Pass free")}</span>`;
+      if(it.fee)meta+=`<span class="metachip fee">${it.fee}</span>`;
+      meta+='</div>';
+    }
+    let links="";
+    if(it.map||it.sbb){links='<div class="linkrow">'+mapBtn(it.map)+(it.sbb?sbbBtn(it.sbb):"")+'</div>';}
+    return `<div class="tl-item">
+      <div class="tl-rail"><div class="tl-dot ${it.type}"></div>${last?'':'<div class="tl-line"></div>'}</div>
+      <div class="tl-body ${it.type}"><div class="tl-time">${it.t}</div><div class="tl-title">${it.title}</div>
+        ${it.sub?`<div class="tl-sub">${it.sub}</div>`:''}${meta}${links}</div></div>`;
+  }).join("");
+
+  // stay banner
+  const nights={geneva:1,zermatt:2,interlaken:4,lucerne:1};
+  let stayHtml="";
+  if(d.stayMode==="out"){
+    stayHtml=`<div class="stay moveout"><div class="sbed">✈️</div><div class="sinfo">
+      <div class="sname">${L("今日离境 · 无住宿","Departure today · no stay")}</div>
+      <div class="saddr">${L("上午退房,行李存卢塞恩站,晚间从日内瓦机场离境。","Check out AM, store bags at Lucerne station, depart Geneva Airport tonight.")}</div></div></div>`;
+  }else{
+    const modeLabel=d.stayMode==="in"?L("今晚入住 Check-in","Check in tonight"):L("连住 Stay","Continuing stay");
+    stayHtml=`<div class="stay"><div class="sbed">🛏️</div><div class="sinfo">
+      <div class="sname">${S.name}</div>
+      <div class="saddr">📍 ${S.addr}</div>
+      <div class="stip">${S.tip}</div>
+      <span class="snight">${modeLabel} · ${nights[d.stay]} ${L("晚","nt")}</span>
+      <div class="slink"><a class="maplink" href="${G(S.map[0],S.map[1])}" target="_blank" rel="noopener">📍 ${L("青旅导航","Hostel map")}</a></div>
+    </div></div>`;
+  }
+
+  const rmap=`<div class="routemap"><div class="rlabel">🗺 ${L("当日动线","Day route")}</div>${routeSvg(d.rmap)}</div>`;
+  const wxplan=`<div class="wxplan ${wx}"><div class="ph">${wx==='sun'?'☀️ '+L("晴天版","Sunny"):'🌧️ '+L("雨雪版","Rainy")}　${L("机动预案","backup plan")}</div><div class="pbody">${wx==='sun'?d.wx.sun:d.wx.rain}</div></div>`;
+  const altRows=d.alt.map(a=>`<div class="altrow"><div class="alvl">${a[0]}</div><div class="abar"><div class="afill" style="width:${a[2]}%;background:${a[1]}"></div></div><div class="awear">${a[3]}</div></div>`).join("");
+
+  const seeUl=d.see?listPrice(d.see):"";
+  const pocket=`<div class="pocket">
+    ${acc("📍",L("景点·时长·门票","Sights · time · price"),L("看什么花多久","what & how long"),seeUl)}
+    ${acc("👗",L("当天穿什么 OOTD","What to wear"),L("海拔决定穿搭","altitude sets the outfit"),`<p style="margin-bottom:10px">${d.ootd}</p><div class="altbar">${altRows}</div>`)}
+    ${acc("☕",L("沿途小吃打卡","Local bites"),L("本地味道+人均","tastes + cost"),listPrice(d.bites))}
+    ${acc("🎁",L("宝藏小店 & 手信","Shops & gifts"),L("带点什么回家","what to bring home"),listPrice(d.shop))}
+    ${acc("🔍",L("碎片时间机动","Pocket time"),L("提早走完干嘛","if you finish early"),listPrice(d.pocket))}
+  </div>`;
+
+  document.getElementById("dayview").innerHTML=`
+    <div class="dayhead"><div><div class="route">${d.route}</div>
+      <div class="tagrow">${d.tags.map(x=>`<span class="minitag">${x}</span>`).join("")}</div></div>
+      <div class="wx"><button class="sun ${wx==='sun'?'on':''}" onclick="toggleWx('sun')">☀️</button>
+        <button class="rain ${wx==='rain'?'on':''}" onclick="toggleWx('rain')">🌧️</button></div></div>
+    ${stayHtml}${rmap}<div class="tl">${tl}</div>${wxplan}${pocket}`;
+}
+function toggleWx(v){setWx(curDay,v);renderDay();}
+function listPrice(arr){return `<ul>${arr.map(x=>`<li><span class="b">·</span><span>${x[0]}</span>${x[1]?`<span class="pr">${x[1]}</span>`:''}</li>`).join("")}</ul>`;}
+function acc(ic,title,sub,inner){
+  const id="acc_"+Math.random().toString(36).slice(2,8);
+  return `<div class="acc" id="${id}"><div class="acc-head" onclick="document.getElementById('${id}').classList.toggle('open')">
+    <span class="ai">${ic}</span><span class="at">${title}<small>${sub}</small></span><span class="chev"></span></div>
+    <div class="acc-body"><div class="acc-inner">${inner}</div></div></div>`;
+}
+function routeSvg(nodes){
+  const gap=104;const w=nodes.length*gap;const h=66;let els="";
+  nodes.forEach((n,i)=>{
+    const cx=gap*i+gap/2;const peak=i===0||i===nodes.length-1;
+    const isT=/换乘|缆车|游船|IC|列车|齿轨|徒步|景观|Change|gondola|cog|Scenic|Direct|Hike|Depart/.test(n);
+    const col=peak?"#C8763C":(isT?"#4A6FA5":"#5A7152");
+    els+=`<circle cx="${cx}" cy="24" r="7" fill="${col}"/>`;
+    const label=labelFor(n);
+    const words=label.length>7?[label.slice(0,7),label.slice(7)]:[label];
+    words.forEach((ww,k)=>{els+=`<text x="${cx}" y="${46+k*11}" text-anchor="middle" font-size="9.5" fill="#4A4E48" font-family="sans-serif">${ww}</text>`;});
+    if(i<nodes.length-1){const nx=gap*(i+1)+gap/2;
+      els+=`<line x1="${cx+9}" y1="24" x2="${nx-13}" y2="24" stroke="#CAD3C6" stroke-width="2" stroke-dasharray="3 3"/>`;
+      els+=`<path d="M${nx-13},24 l-5,-3 v6 z" fill="#CAD3C6"/>`;}
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:${w}px;height:auto">${els}</svg>`;
+}
+
+/* ============ CHECKLISTS ============ */
+function renderChecklist(cid,groups,prefix){
+  let html="";
+  groups.forEach((g,gi)=>{
+    const rows=g.items.map((it,ii)=>{const id=`${prefix}_${gi}_${ii}`;const done=getChk(id);
+      return `<div class="checkrow ${done?'done':''}" data-id="${id}" onclick="toggleChk(this)"><div class="box"></div><div class="txt">${it}</div></div>`;}).join("");
+    const dn=g.items.filter((_,ii)=>getChk(`${prefix}_${gi}_${ii}`)).length;
+    html+=`<div class="card"><div class="card-head"><span class="ic">${g.ic}</span><h3>${g.title}</h3><span class="count" id="cnt_${prefix}_${gi}">${dn}/${g.items.length}</span></div>${rows}</div>`;
+  });
+  document.getElementById(cid).innerHTML=html;
+}
+function toggleChk(el){const id=el.dataset.id;const v=!getChk(id);setChk(id,v);el.classList.toggle("done",v);updateCounts();updateProg();}
+function updateCounts(){[["prep",PREP.concat(PREP_DO)],["post",POST]].forEach(([p,gs])=>{gs.forEach((g,gi)=>{const el=document.getElementById(`cnt_${p}_${gi}`);if(!el)return;const dn=g.items.filter((_,ii)=>getChk(`${p}_${gi}_${ii}`)).length;el.textContent=`${dn}/${g.items.length}`;});});}
+function updateProg(){const gs=PREP.concat(PREP_DO);let t=0,d=0;gs.forEach((g,gi)=>g.items.forEach((_,ii)=>{t++;if(getChk(`prep_${gi}_${ii}`))d++;}));const pct=t?Math.round(d/t*100):0;document.getElementById("prep-prog").style.width=pct+"%";document.getElementById("prep-progtxt").textContent=`${d} / ${t} ${L("已准备","done")} (${pct}%)`;}
+function resetSection(p){if(!confirm(L("确定重置勾选？","Reset all checks?")))return;Object.keys(state).forEach(k=>{if(k.startsWith(p+"_"))delete state[k];});save();if(p==="prep"){renderChecklist("prep-lists",PREP.concat(PREP_DO),"prep");updateProg();}else renderChecklist("post-lists",POST,"post");}
+
+/* ============ REALISTIC MULTI-LAYER MAP ============ */
+let layers={terrain:true,transit:true,feature:true,nearby:false};
+function toggleLayer(k,btn){layers[k]=!layers[k];btn.classList.toggle("on",layers[k]);renderMap();}
+function renderMap(){
+  const wrap=document.getElementById("mapwrap");
+  wrap.innerHTML=`
+    <div class="mapwrap">
+      <div class="maptools">
+        <button class="layerbtn ${layers.terrain?'on':''}" onclick="toggleLayer('terrain',this)">⛰ ${L("地形","Terrain")}</button>
+        <button class="layerbtn ${layers.transit?'on':''}" onclick="toggleLayer('transit',this)">🚆 ${L("路线","Routes")}</button>
+        <button class="layerbtn ${layers.feature?'on':''}" onclick="toggleLayer('feature',this)">🏔 ${L("特色","Features")}</button>
+        <button class="layerbtn ${layers.nearby?'on':''}" onclick="toggleLayer('nearby',this)">🏙 ${L("周边","Nearby")}</button>
+      </div>
+      <div class="mapcanvas">${mapSvg()}</div>
+      <div class="legend">
+        <span><span class="legdot" style="background:#C8763C"></span>${L("行程城市","Trip city")}</span>
+        <span><span class="legdot" style="background:#4A6FA5"></span>${L("火车主线","Train route")}</span>
+        ${layers.nearby?`<span><span class="legdot" style="background:#9A8453"></span>${L("可顺游","Side trip")}</span>`:''}
+        <span>${L("点城市跳到当天 →","tap city → that day")}</span>
+      </div>
+    </div>`;
+}
+function mapSvg(){
+  let g="";
+  // ---- base Switzerland silhouette (hand-drawn-ish) ----
+  g+=`<path d="M40,250 C25,205 55,170 92,156 C120,128 158,140 188,128 C228,108 268,128 296,150 C322,168 312,205 300,228 C306,262 282,300 248,316 C212,344 168,356 132,360 C92,360 58,338 46,300 C30,282 38,266 40,250 Z" fill="#E4EBE0" stroke="#B8C5B2" stroke-width="1.5"/>`;
+  // ---- TERRAIN layer: mountain hatching + lakes + altitude tint ----
+  if(layers.terrain){
+    // alpine shading bands (south = higher)
+    g+=`<path d="M90,300 C140,330 200,340 260,300 C240,330 200,352 150,352 C120,350 100,330 90,300 Z" fill="#C9B89A" opacity=".5"/>`;
+    g+=`<path d="M110,330 C150,352 200,356 240,332 C210,352 170,360 140,356 C125,352 115,344 110,330 Z" fill="#B49B78" opacity=".45"/>`;
+    // mountain glyphs
+    const mts=[[140,360],[165,365],[190,300],[172,305],[210,330],[120,335],[250,295],[195,345]];
+    mts.forEach(([x,y])=>{g+=`<path d="M${x-9},${y} L${x},${y-16} L${x+9},${y} Z" fill="#9C8A6E" opacity=".7"/><path d="M${x-3},${y-5} L${x},${y-16} L${x+3},${y-5} Z" fill="#F4F1EA" opacity=".9"/>`;});
+    // lakes (Geneva crescent, Thun, Brienz, Lucerne, Zurich)
+    g+=`<path d="M58,322 C78,316 100,300 110,318 C100,330 78,338 64,338 C56,334 54,328 58,322 Z" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1"/>`; // Geneva
+    g+=`<ellipse cx="176" cy="268" rx="16" ry="6" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1" transform="rotate(-18 176 268)"/>`; // Thun/Brienz
+    g+=`<path d="M222,196 C236,190 250,196 248,206 C238,210 226,208 220,202 Z" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1"/>`; // Lucerne
+    g+=`<ellipse cx="266" cy="156" rx="13" ry="5" fill="#A9C7D9" stroke="#7BA7C4" stroke-width="1" transform="rotate(-30 266 156)"/>`; // Zurich
+  }
+  // ---- TRANSIT layer ----
+  if(layers.transit){
+    const o=[CITIES[0],CITIES[1],CITIES[2],CITIES[3]];
+    // route Geneva->Zermatt->Interlaken->Lucerne
+    for(let i=0;i<o.length-1;i++)
+      g+=`<line x1="${o[i].x}" y1="${o[i].y}" x2="${o[i+1].x}" y2="${o[i+1].y}" stroke="#4A6FA5" stroke-width="2.5" stroke-dasharray="6 4" opacity=".8"/>`;
+    // return leg Lucerne->Geneva (dotted, via airport)
+    g+=`<path d="M${CITIES[3].x},${CITIES[3].y} Q160,300 ${CITIES[0].x},${CITIES[0].y}" fill="none" stroke="#6B7A6E" stroke-width="1.5" stroke-dasharray="2 5" opacity=".55"/>`;
+    // interchange marker at Visp
+    g+=`<circle cx="178" cy="350" r="4" fill="#fff" stroke="#4A6FA5" stroke-width="2"/><text x="178" y="364" text-anchor="middle" font-size="8" fill="#4A6FA5" font-family="sans-serif">Visp</text>`;
+  }
+  // ---- FEATURE layer: named peaks + icons ----
+  if(layers.feature){
+    PEAKS.forEach(p=>{const lbl=p.name.replace(/<[^>]+>/g,'');
+      g+=`<text x="${p.x}" y="${p.y+16}" text-anchor="middle" font-size="8.5" fill="#6B5A3E" font-family="sans-serif">▲ ${labelFor(p.name)} ${p.h}</text>`;});
+    // cable car icon near Schilthorn & a boat on Lake Lucerne
+    g+=`<text x="172" y="284" text-anchor="middle" font-size="11">🚡</text>`;
+    g+=`<text x="234" y="200" text-anchor="middle" font-size="10">⛵</text>`;
+  }
+  // ---- NEARBY layer ----
+  if(layers.nearby){
+    NEARBY.forEach(c=>{
+      g+=`<circle cx="${c.x}" cy="${c.y}" r="4" fill="#fff" stroke="#9A8453" stroke-width="2"/>`;
+      g+=`<text x="${c.x+7}" y="${c.y+3}" font-size="8.5" fill="#7A6A48" font-family="sans-serif">${labelFor(c.name)}</text>`;
+    });
+  }
+  // ---- TRIP CITIES (always on top) ----
+  CITIES.forEach((c,i)=>{
+    g+=`<g style="cursor:pointer" onclick="goDay(${c.day})">
+      <circle cx="${c.x}" cy="${c.y}" r="9" fill="#2C3A2E"/><circle cx="${c.x}" cy="${c.y}" r="4" fill="#C8763C"/>
+      <text x="${c.x+13}" y="${c.y+3}" font-size="12.5" font-weight="700" fill="#2C3A2E" font-family="sans-serif">${["①","②","③","④"][i]} ${labelFor(c.name)}</text>
+      <text x="${c.x+13}" y="${c.y+15}" font-size="8.5" fill="#6B7A6E" font-family="sans-serif">${c.alt}</text></g>`;
+  });
+  return `<svg viewBox="0 0 340 400" style="width:100%;height:auto;background:#EFF3ED">${g}</svg>`;
+}
+function labelFor(span){
+  // span is "<span class=cn>..><span class=en>..>" — pick by lang
+  const m=span.match(/<span class="cn">(.*?)<\/span><span class="en">(.*?)<\/span>/);
+  if(!m)return span;
+  return state.lang==="en"?m[2]:m[1];
+}
+function goDay(d){selDay(d);document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="trip"));document.querySelectorAll(".mainnav button").forEach(b=>b.classList.toggle("on",b.dataset.sec==="trip"));window.scrollTo({top:0,behavior:"smooth"});}
+
+/* ============ NAV ============ */
+function switchSec(sec){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===sec));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".mainnav button").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".mainnav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");switchSec(b.dataset.sec);};});
+
+/* ============ INIT ============ */
+if(state.lang==="en"){document.body.className="lang-en";document.querySelector(".en-btn").classList.add("on");document.querySelector(".cn-btn").classList.remove("on");}
+renderStrip();renderDay();
+renderChecklist("prep-lists",PREP.concat(PREP_DO),"prep");
+renderChecklist("post-lists",POST,"post");
+updateProg();renderMap();
+
+</script>
+</body>
+</html>
